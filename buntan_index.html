@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>覚えるんじゃなく、任せる。分担の作り方</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; background:#04070c; color:#dff6ff; font-family:"BIZ UDGothic","Hiragino Sans",sans-serif; line-height:1.85; overflow-x:hidden; }
+  #dots { position:fixed; inset:0; z-index:0; opacity:.55; }
+  .wrap { position:relative; z-index:1; max-width:680px; margin:0 auto; padding:28px 16px 72px; }
+  .hud { font-size:12px; letter-spacing:.25em; color:#37e0ff; border-left:2px solid #37e0ff; padding-left:10px; }
+  .hud small { display:block; color:#ff4fd8; letter-spacing:.2em; }
+  h1 { font-size:34px; line-height:1.45; margin:18px 0 10px; text-shadow:0 0 18px rgba(55,224,255,.45); }
+  h1 .pink { color:#ff4fd8; text-shadow:0 0 18px rgba(255,79,216,.5); }
+  .sub { color:#9fc6d8; margin-bottom:28px; }
+  .card { background:rgba(6,18,28,.82); border:1px solid rgba(55,224,255,.35); border-radius:6px; padding:22px 20px; margin:18px 0; box-shadow:0 0 24px rgba(55,224,255,.08), inset 0 0 24px rgba(55,224,255,.04); position:relative; }
+  .card::before, .card::after { content:""; position:absolute; width:18px; height:18px; border-color:#ff4fd8; border-style:solid; }
+  .card::before { top:-1px; left:-1px; border-width:2px 0 0 2px; }
+  .card::after { bottom:-1px; right:-1px; border-width:0 2px 2px 0; }
+  h2 { font-size:20px; margin:0 0 10px; color:#fff; }
+  .num { color:#37e0ff; font-size:13px; letter-spacing:.2em; display:block; margin-bottom:4px; }
+  pre { background:rgba(0,0,0,.55); border:1px solid rgba(255,79,216,.35); border-radius:6px; padding:14px; white-space:pre-wrap; font-size:14px; line-height:1.75; color:#eafcff; }
+  button { background:transparent; color:#37e0ff; border:1px solid #37e0ff; border-radius:4px; padding:8px 22px; font-size:14px; cursor:pointer; letter-spacing:.1em; }
+  button:active { background:rgba(55,224,255,.2); }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  td, th { border:1px solid rgba(55,224,255,.3); padding:9px; text-align:left; }
+  th { background:rgba(55,224,255,.12); color:#37e0ff; }
+  .note { font-size:14px; color:#9fc6d8; }
+  .big { font-size:22px; font-weight:bold; color:#fff; }
+  .smile { font-size:64px; text-align:center; filter:drop-shadow(0 0 18px rgba(255,220,80,.65)); margin:8px 0; }
+  @media (max-width:480px){ h1{font-size:27px;} }
+</style>
+</head>
+<body>
+<canvas id="dots"></canvas>
+<div class="wrap">
+  <div class="hud">DEPTH SCAN<small>ROLE SPLIT / COMPLETE</small></div>
+  <h1>覚えるんじゃなく、<span class="pink">任せる。</span><br>分担の作り方</h1>
+  <p class="sub">AIを勉強する時間がない人のための、作業の渡し方です。コウキが実際にやっている形を、そのまま書きました。</p>
+
+  <div class="card">
+    <h2><span class="num">SCAN 01</span>まず、作業を書き出す</h2>
+    <p>毎日・毎週やっている作業を、思いつくまま書き出します。調べ物、下書き、投稿づくり、予定の確認、文章の直し。きれいにまとめなくて大丈夫です。</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">SCAN 02</span>「任せる」と「決める」に分ける</h2>
+    <table>
+      <tr><th>AIに任せる</th><th>自分が決める</th></tr>
+      <tr><td>調べる・集める</td><td>どれを使うか</td></tr>
+      <tr><td>下書きを作る</td><td>出すかどうか</td></tr>
+      <tr><td>候補を並べる</td><td>最後の1つを選ぶ</td></tr>
+      <tr><td>数字をまとめる</td><td>続けるか、やめるか</td></tr>
+    </table>
+    <p class="note">目安はシンプルです。手が動く作業はAI、判断は自分。公開・送信・お金が動く所だけは、必ず自分の承認を挟みます。</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">SCAN 03</span>プロンプトは1つだけ。質問に答える形</h2>
+    <p>下をコピーしてAIに貼るだけです。AIが1つずつ質問してくれるので、答えていくと自分の分担表ができます。作業別の頼み方も、最後にまとめて出してくれます。</p>
+    <pre id="p1">あなたは、私の作業の分担表を作る手伝いをしてください。
+
+ルール：
+・質問は1つずつ、私の答えを待ってから次を聞いてください
+・答えにくい質問は、選択肢を3つ出してください
+・分からないことは作らないでください
+
+質問の順番：
+1. 毎日・毎週やっている作業を、思いつくまま教えてください
+2. その中で、時間がかかって面倒なのはどれですか
+3. 自分で決めたいこと・任せたくないことはありますか
+
+答えが揃ったら、次を出してください：
+・私の分担表（作業／AIに任せる／自分が決める）
+・作業ごとの頼み方（コピーして使える文面）
+・今日やる小さな一歩を1つ
+
+公開・送信・お金が動く所は、必ず「自分が決める」側に残してください。
+では、1つ目の質問から始めてください。</pre>
+    <button onclick="copyText('p1',this)">コピーする</button>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">SCAN 04</span>自分の分担表を作る</h2>
+    <table>
+      <tr><th>作業</th><th>AIに任せる</th><th>自分が決める</th></tr>
+      <tr><td>調べ物</td><td>候補を集めて表にする</td><td>どれを使うか</td></tr>
+      <tr><td>下書き</td><td>案を3つ作る</td><td>言葉を直して選ぶ</td></tr>
+      <tr><td>投稿づくり</td><td>題材案と台本の下書き</td><td>投稿するかどうか</td></tr>
+      <tr><td>数字の確認</td><td>前回との違いをまとめる</td><td>続けるか、変えるか</td></tr>
+    </table>
+    <p class="note">これは見本です。自分の分担表は、上の1プロンプトで作れます。</p>
+    <p class="note">公開・送信・お金が動く所は、必ず「自分が決める」側に残してください。</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">SCAN 05</span>実例：このリールの分担</h2>
+    <table>
+      <tr><th>AIがやった</th><th>コウキが決めた</th></tr>
+      <tr><td>伸びている投稿を調べる</td><td>題材を選ぶ</td></tr>
+      <tr><td>台本の下書きを作る</td><td>言葉を直す</td></tr>
+      <tr><td>点々の映像を組み立てる</td><td>投稿するかどうか</td></tr>
+    </table>
+    <p class="note">この特典を受け取ったきっかけのリール自体も、この分担で作りました。</p>
+  </div>
+
+  <div class="card">
+    <div class="smile">😊</div>
+    <h2 style="text-align:center">今日やる小さな一歩</h2>
+    <p style="text-align:center">作業を1つだけ選んで、上の頼み方でAIに渡してみてください。<br>全部を一人で抱えなくていい、と分かるのが最初の一歩です。</p>
+  </div>
+
+  <p class="note">先生ではなく同行者です。一緒に試していきましょう。</p>
+</div>
+<script>
+function copyText(id, btn){
+  navigator.clipboard.writeText(document.getElementById(id).innerText).then(function(){
+    btn.textContent = "コピーしました";
+    setTimeout(function(){ btn.textContent = "コピーする"; }, 2000);
+  });
+}
+var c = document.getElementById('dots'), x = c.getContext('2d'), pts = [];
+function resize(){ c.width = innerWidth; c.height = innerHeight; }
+resize(); addEventListener('resize', resize);
+for (var i=0;i<260;i++) pts.push({x:Math.random(),y:Math.random(),s:Math.random()*1.8+.4,v:Math.random()*.00035+.00008,p:Math.random()<.18});
+(function draw(t){
+  x.clearRect(0,0,c.width,c.height);
+  pts.forEach(function(p){
+    p.y -= p.v; if(p.y<0) p.y=1;
+    var a = .25 + .55*Math.abs(Math.sin(t*.0006 + p.x*9));
+    x.fillStyle = p.p ? 'rgba(255,79,216,'+a+')' : 'rgba(55,224,255,'+a+')';
+    x.beginPath(); x.arc(p.x*c.width, p.y*c.height, p.s, 0, 7); x.fill();
+  });
+  requestAnimationFrame(draw);
+})(0);
+</script>
+</body>
+</html>
